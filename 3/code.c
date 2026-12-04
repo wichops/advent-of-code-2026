@@ -1,6 +1,5 @@
 #include <stddef.h>
 #include <stdio.h>
-#include <stdlib.h>
 #include <string.h>
 #include <sys/types.h>
 
@@ -32,7 +31,8 @@ int isInBounds(int x, int y) {
 void partA(FILE *stream) {
   char input[200][200];
   int size = parseInput(stream, input);
-  int total = 0;
+  int totalA = 0;
+  int totalB = 0;
 
   printf("size: %d\n", size);
   for (int i = 0; i < size-1; i++) {
@@ -42,8 +42,16 @@ void partA(FILE *stream) {
       // printf("%c %d %d\n", cell, i, j);
       if (a == '#') {
         // part A
-        // int max = j > i ? j : i;
-        // for (int m = 1; m < size - max; m++) {
+        int max = j > i ? j : i;
+        for (int k = 1; k < size - max; k++) {
+          int b = input[i+k][j];
+          int c = input[i][j+k];
+          int d = input[i+k][j+k];
+
+          if (b == '#' && c == '#' && d == '#') {
+            totalA += 1;
+          }
+        }
         for (int m = 1; m < size - i; m++) {
           for (int n = 0; n < size - j; n++) {
             // m = 2, n = 1
@@ -68,14 +76,15 @@ void partA(FILE *stream) {
             // printf("%d %d\n", i+k, j+k);
 
             if (b == '#' && c == '#' && d == '#') {
-              total += 1;
+              totalB += 1;
             }
           }
         }
       }
     }
   }
-  printf("Total: %d\n", total);
+  printf("Part A: %d\n", totalA);
+  printf("Part B: %d\n", totalB);
 }
 
 int main(int argc, char* argv[]) {
