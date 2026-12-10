@@ -5,25 +5,6 @@
 
 #include "../helpers.c"
 
-enum Colors {
-  RED = 'r',
-  ORANGE = 'o',
-  YELLOW = 'y',
-  GREEN = 'g',
-  BLUE = 'b',
-  VIOLET = 'v',
-  EMPTY = '?'
-};
-
-
-static const enum Colors colors[] = {
-  RED,
-  ORANGE,
-  YELLOW,
-  GREEN,
-  BLUE,
-  VIOLET
-};
 const int MAX_SIZE = 28000;
 int sum = 0;
 
